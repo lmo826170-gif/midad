@@ -1,8 +1,404 @@
-.container,
-.container button {
-  text-align: center;
-  font: 1em sans-serif;
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  color: #30203F;
+  background: #F4EFE5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
-.logo {
-  width: 150px;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  direction: rtl;
+}
+
+body {
+  background: #F4EFE5;
+  color: #30203F;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.midad-app {
+  min-height: 100vh;
+  direction: rtl;
+  background: #F4EFE5;
+  color: #30203F;
+}
+
+.midad-container {
+  width: min(100% - 28px, 760px);
+  margin-inline: auto;
+}
+
+.midad-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(244, 239, 229, 0.96);
+  border-bottom: 1px solid #E5DCCE;
+  backdrop-filter: blur(12px);
+}
+
+.midad-header-inner {
+  width: min(100% - 28px, 1000px);
+  min-height: 72px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.midad-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #76283D;
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.midad-logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.midad-logo-subtitle {
+  color: #827687;
+  font-size: 11px;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-weight: 400;
+}
+
+.midad-main-content {
+  width: min(100% - 28px, 760px);
+  margin-inline: auto;
+  padding: 24px 0 100px;
+}
+
+.midad-card {
+  background: #FFFCF7;
+  border: 1px solid #E8DED0;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 5px 20px rgba(48, 32, 63, 0.035);
+}
+
+.midad-section {
+  margin-bottom: 22px;
+}
+
+.midad-title {
+  margin: 0 0 8px;
+  color: #30203F;
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.midad-subtitle {
+  color: #827687;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.midad-muted {
+  color: #827687;
+  font-size: 12px;
+}
+
+.midad-label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #51435A;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.midad-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #DED3C6;
+  border-radius: 12px;
+  outline: none;
+  background: #FFFCF7;
+  color: #30203F;
+  direction: rtl;
+}
+
+.midad-input:focus {
+  border-color: #76283D;
+  box-shadow: 0 0 0 3px rgba(118, 40, 61, 0.09);
+}
+
+.midad-textarea {
+  width: 100%;
+  min-height: 170px;
+  padding: 15px;
+  border: 1px solid #DED3C6;
+  border-radius: 14px;
+  outline: none;
+  background: #FFFCF7;
+  color: #30203F;
+  direction: rtl;
+  resize: vertical;
+  line-height: 2;
+}
+
+.midad-textarea:focus {
+  border-color: #76283D;
+  box-shadow: 0 0 0 3px rgba(118, 40, 61, 0.09);
+}
+
+.midad-primary {
+  min-height: 43px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #76283D;
+  color: white;
+  font-weight: 600;
+}
+
+.midad-primary:hover {
+  background: #622033;
+}
+
+.midad-secondary {
+  min-height: 43px;
+  padding: 10px 18px;
+  border: 1px solid #DED3C6;
+  border-radius: 12px;
+  background: transparent;
+  color: #51435A;
+}
+
+.midad-icon-button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #51435A;
+  font-size: 22px;
+}
+
+.midad-icon-button:hover {
+  background: #F1E9DE;
+}
+
+.midad-error {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #FBE9E8;
+  color: #A52D36;
+  font-size: 13px;
+}
+
+.midad-loading {
+  padding: 30px 12px;
+  text-align: center;
+  color: #827687;
+}
+
+.midad-post {
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid #E8DED0;
+  border-radius: 18px;
+  background: #FFFCF7;
+}
+
+.midad-post-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.midad-post-author {
+  color: #30203F;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.midad-post-meta {
+  margin-top: 3px;
+  color: #918596;
+  font-size: 11px;
+}
+
+.midad-post-content {
+  color: #3C3044;
+  font-family: 'Amiri', serif;
+  font-size: 19px;
+  line-height: 2.1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.midad-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #EEE6DC;
+}
+
+.midad-action-button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #716579;
+  font-size: 12px;
+}
+
+.midad-action-button:hover {
+  background: #F3ECE3;
+  color: #76283D;
+}
+
+.midad-avatar {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #E8DCE1;
+  color: #76283D;
+  font-weight: 700;
+}
+
+.midad-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.midad-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #F1E8EA;
+  color: #76283D;
+  font-size: 11px;
+}
+
+.midad-navigation {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid #E5DCCE;
+  background: rgba(255, 252, 247, 0.97);
+  backdrop-filter: blur(12px);
+}
+
+.midad-navigation-inner {
+  display: flex;
+  width: min(100%, 760px);
+  justify-content: space-around;
+  gap: 4px;
+}
+
+.midad-nav-item {
+  display: flex;
+  min-width: 55px;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 3px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #827687;
+  font-size: 10px;
+}
+
+.midad-nav-item.active {
+  background: #F1E8EA;
+  color: #76283D;
+  font-weight: 700;
+}
+
+.midad-nav-icon {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.midad-empty {
+  padding: 40px 18px;
+  text-align: center;
+  color: #827687;
+  line-height: 2;
+}
+
+.midad-divider {
+  height: 1px;
+  margin: 18px 0;
+  background: #EEE6DC;
+}
+
+@media (max-width: 480px) {
+  .midad-container,
+  .midad-main-content {
+    width: calc(100% - 22px);
+  }
+
+  .midad-card,
+  .midad-post {
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .midad-post-content {
+    font-size: 18px;
+  }
+
+  .midad-navigation {
+    padding-inline: 3px;
+  }
 }
